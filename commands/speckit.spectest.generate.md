@@ -118,7 +118,56 @@ You **MUST** consider the user input before proceeding (if not empty). The user 
    """
    Tests for REQ-001: User signup with email/password
    Source: spec.md → Requirements → "Users can sign up with email and password"
-   """
+  Implementation: src/auth/signup.py
+  """
+  import pytest
+
+  class TestUserSignup:
+     """Acceptance Criteria: Valid email and password creates account"""
+
+     def test_creates_user_with_valid_credentials(self):
+        # Arrange: prepare valid signup data
+        # Act: call signup function
+        # Assert: user is created
+        raise NotImplementedError("TODO: implement test")
+
+     def test_hashes_password_before_storing(self):
+        # Arrange: prepare signup data
+        # Act: call signup, inspect stored password
+        # Assert: password is hashed
+        raise NotImplementedError("TODO: implement test")
+
+     def test_rejects_duplicate_email(self):
+        # Arrange: create existing user
+        # Act: signup with same email
+        # Assert: raises appropriate error
+        raise NotImplementedError("TODO: implement test")
+  ```
+
+5. **Generate Traceability Header**: Each test file includes a header comment linking back to the spec.
+
+    ```
+  Requirement: REQ-001
+  Spec Section: ## Requirements → "Users can sign up with email/password"
+  Implementation: src/auth/signup.ts
+  Plan Reference: plan.md → "Use bcrypt with cost factor 12"
+  ```
+
+6. **Output Summary**: Report what was generated.
+
+    ```markdown
+    ## Generated Test Scaffolds
+
+    | Requirement | Test File | Test Cases | Type |
+    |-------------|-----------|------------|------|
+    | REQ-001: User signup | tests/unit/auth/signup.test.ts | 4 | Unit |
+    | REQ-002: User login | tests/unit/auth/login.test.ts | 3 | Unit |
+    | REQ-003: JWT tokens | tests/unit/auth/token.test.ts | 5 | Unit |
+    | Scenario: Auth flow | tests/integration/auth-flow.test.ts | 3 | Integration |
+    | Scenario: Registration | tests/e2e/user-registration.test.ts | 2 | E2E |
+
+    **Total: 17 test cases across 5 files**
+    ```
 
 ## Rules
 
@@ -126,6 +175,7 @@ You **MUST** consider the user input before proceeding (if not empty). The user 
 - **Spec-traceable** — every test must reference its source requirement, scenario, or criterion from spec.md
 - **Framework-native** — use the project's detected test framework conventions, not a generic format
 - **Organize by requirement** — group tests by the spec requirement they verify, not by implementation file
+- **Include all three levels** — generate unit, integration, and E2E scaffolds where the spec provides enough context
 - **Follow existing conventions** — match the project's existing test directory structure, naming patterns, and style
 - **Never overwrite** — if a test file already exists, report it and skip rather than overwriting existing tests
 - **Arrange-Act-Assert** — every test case uses the AAA pattern with comment hints
