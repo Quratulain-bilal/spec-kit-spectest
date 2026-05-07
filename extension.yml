@@ -14,22 +14,22 @@ requires:
 
 provides:
   commands:
-    - name: speckit.test.generate
+    - name: speckit.spectest.generate
       file: commands/speckit.test.generate.md
       description: "Generate test scaffolds from spec acceptance criteria and user scenarios"
-    - name: speckit.test.coverage
+    - name: speckit.spectest.coverage
       file: commands/speckit.test.coverage.md
       description: "Map spec requirements to test files and calculate requirement-level coverage"
-    - name: speckit.test.gaps
+    - name: speckit.spectest.gaps
       file: commands/speckit.test.gaps.md
       description: "Find spec requirements with no matching tests and suggest what to test"
-    - name: speckit.test.plan
+    - name: speckit.spectest.plan
       file: commands/speckit.test.plan.md
       description: "Generate a structured test plan document from spec scenarios and success criteria"
 
 hooks:
   after_implement:
-    command: speckit.test.gaps
+    command: speckit.spectest.gaps
     optional: true
     prompt: "Check for untested spec requirements?"
     description: "Scan for spec requirements with no matching tests after implementation"
