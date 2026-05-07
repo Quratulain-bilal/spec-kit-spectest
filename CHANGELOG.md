@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fix extension command namespace to `speckit.spectest.*` so the package installs cleanly via `specify extension add`
+- Update README examples and workflow documentation to use the installer-valid command names
+
 ## 1.0.0 (2026-04-10)
 
 - Initial release
