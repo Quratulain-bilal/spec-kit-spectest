@@ -91,7 +91,7 @@ You **MUST** consider the user input before proceeding (if not empty). The user 
 
 - **Read-only** — never create or modify test files, only identify gaps and suggest
 - **Phase-aware** — only flag gaps for completed implementation phases; don't flag gaps for work not yet started
-- **Severity-rated** — classify each gap as Critical (🔴 security, data integrity), Medium (🟡 user-facing), or Low (🔵 internal/cosmetic)
+- **Severity-rated** — classify each gap as Critical (🔴 security, data integrity), Medium (🟡 user-facing), Low (🔵 internal/cosmetic)
 - **Actionable** — every gap must include a concrete suggestion: what to test, which framework, where to put the file
 - **Honest** — if a requirement is ambiguous or hard to test, say so rather than suggesting a meaningless test
 - **CI-friendly** — include a one-line summary suitable for CI pipeline output

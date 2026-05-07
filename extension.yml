@@ -15,16 +15,16 @@ requires:
 provides:
   commands:
     - name: speckit.spectest.generate
-      file: commands/speckit.test.generate.md
+      file: commands/speckit.spectest.generate.md
       description: "Generate test scaffolds from spec acceptance criteria and user scenarios"
     - name: speckit.spectest.coverage
-      file: commands/speckit.test.coverage.md
+      file: commands/speckit.spectest.coverage.md
       description: "Map spec requirements to test files and calculate requirement-level coverage"
     - name: speckit.spectest.gaps
-      file: commands/speckit.test.gaps.md
+      file: commands/speckit.spectest.gaps.md
       description: "Find spec requirements with no matching tests and suggest what to test"
     - name: speckit.spectest.plan
-      file: commands/speckit.test.plan.md
+      file: commands/speckit.spectest.plan.md
       description: "Generate a structured test plan document from spec scenarios and success criteria"
 
 hooks:

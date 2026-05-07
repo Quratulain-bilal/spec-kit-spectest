@@ -25,13 +25,17 @@ The SpecTest extension adds four commands that connect specs to tests:
 | `/speckit.spectest.gaps` | Find requirements with no matching tests and suggest what to test | No — read-only |
 | `/speckit.spectest.plan` | Generate a structured test plan document from spec scenarios | Yes — writes test-plan.md |
 
+Spec Kit validates extension commands using the pattern `speckit.{extension}.{command}`. Because this extension's id is `spectest`, the packaged command namespace must be `speckit.spectest.*`.
+
 ## Installation
 
-Until a patched release is tagged, install from the current `main` branch:
+For local development or pre-release validation, install from a checked-out repository path:
 
 ```bash
-specify extension add --from https://github.com/Quratulain-bilal/spec-kit-spectest/archive/refs/heads/main.zip
+specify extension add /path/to/spec-kit-spectest --dev
 ```
+
+Once a patched release is tagged, install from that release archive instead of a moving branch.
 
 ## How It Works
 
@@ -196,10 +200,6 @@ Finds untested requirements with actionable suggestions:
 - CI-friendly one-line summary output
 
 ### `/speckit.spectest.plan`
-
-## Command Namespace Note
-
-Spec Kit validates extension commands using the pattern `speckit.{extension}.{command}`. Because this extension's id is `spectest`, the packaged command namespace must be `speckit.spectest.*`.
 
 Generates a structured test plan document:
 
